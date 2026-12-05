@@ -533,6 +533,29 @@ The version is also shown in FFXI Questlog's window title, its load message,
 - Under each one: < and > show the step before or after (it follows your progress again once you are back on your step), and the pin keeps it at the top of the list. Repeatable quests show an infinity sign.
 - Up to 3 missions and 5 quests are listed; pinned ones always are. The quest you picked in the window shows too. /ql step hides or shows the list.
 
+## 3.8.0
+- The AI guides are gone: no Gemini or OpenRouter, no key, no network calls. FFXI Questlog is back to working entirely on your PC, as in 3.4.1, with everything else unchanged. Keys and guides an earlier build saved in config\addons\ffxiquestlog are no longer read; you can delete that folder.
+
+## 3.7.1
+- Fixed "No endpoints found": when the chosen model has no endpoint available, OpenRouter now falls back to google/gemini-3-flash-preview, then openai/gpt-4o-mini, instead of failing. Errors also say what to do (pick another model, check privacy settings, add credit, or fix the key). TRY AGAIN under the error asks again.
+
+## 3.7.0
+- The detailed guides now come through OpenRouter instead of Google directly. The default model is google/gemini-3.6-flash, with OpenRouter's web search so each guide is still checked against FFXIclopedia and BG-Wiki. /ql ai model picks any OpenRouter model.
+- Save an OpenRouter key with /ql ai key <your key> (kept in config\addons\ffxiquestlog\openrouter-key.txt on your PC). Guides already written are kept.
+
+## 3.6.1
+- A personal build can carry its own Gemini key (lib/gemini_key.lua, scrambled): on first load it is put in place by itself, so the detailed guides work with no command. Builds you share have no such file and work as before (/ql ai key).
+
+## 3.6.0
+- No more question box. Instead, every quest and mission gets a DETAILED GUIDE written by Google's Gemini: a numbered, one-action-per-step walkthrough from start to finish (where to go with map grid and nearest Home Point or Survival Guide, who to talk to, what to trade or fight, what you get), with Requirements, Reward and a Tip.
+- Double-checked: Gemini searches FFXIclopedia and BG-Wiki while writing, and marks any step where the wikis differ from the server's list with "(corrected)". It says so when it can't confirm something.
+- Automatic: open a quest and its guide is written by itself (once your key is saved), then kept on your PC, so each quest is only asked for once. REWRITE asks again.
+
+## 3.5.0
+- Ask Gemini: at the bottom of every quest and mission there's an ASK GEMINI box. Ask anything about it, or leave the box empty to ask what to do next. The quest's name, its steps (done ones marked, plus the step you're on) and your question go to Google's Gemini, and the answer shows right there.
+- Your key stays on your PC. Save it once with /ql ai key <your key> (/ql ai key clear removes it). It goes in a file in your own Ashita config folder (config\addons\ffxiquestlog\gemini-key.txt) and is never shown, put in chat, put on a command line or packed into the addon.
+- The request runs in a hidden curl (part of Windows 10 and 11), so the game never freezes while Gemini thinks. /ql ai model <name> picks the model (default gemini-flash-latest).
+
 ## 3.4.1
 - Missions you've already passed no longer show up as "not started". Every mission before the one you're on in your nation's line, Rise of the Zilart, Treasures of Aht Urhgan and Wings of the Goddess now counts as done, even when the game's done flags don't say so. So the list starts at the mission you're actually on, and that's the one the crystal and the step card follow.
 
